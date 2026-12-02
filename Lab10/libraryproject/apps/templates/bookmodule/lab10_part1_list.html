@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 10 Part 1 - Books</title>
+
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;color:#263445;margin:35px}
+h1{color:#263b55}
+a,.button{display:inline-block;background:#315b83;color:white;padding:9px 14px;text-decoration:none;border:0;border-radius:5px;cursor:pointer;margin:3px}
+.delete{background:#a94442}
+table{border-collapse:collapse;width:100%;background:white;margin-top:20px}
+th,td{padding:12px;border:1px solid #d8dee7;text-align:left}
+th{background:#e9eef4}
+.field{display:block;width:320px;max-width:90%;padding:9px;margin:7px 0 14px;border:1px solid #bcc7d3;border-radius:4px}
+.error{color:#b42318}
+</style>
+
+</head>
+<body>
+
+<h1>Lab 10 - Part 1: Books</h1>
+<p>CRUD operations without Django Forms.</p>
+<a href="{% url 'lab10_part1_add' %}">Add New Book</a>
+<table>
+<tr><th>ID</th><th>Title</th><th>Author</th><th>Price</th><th>Edition</th><th>Actions</th></tr>
+{% for book in books %}
+<tr>
+<td>{{ book.id }}</td><td>{{ book.title }}</td><td>{{ book.author }}</td>
+<td>{{ book.price }}</td><td>{{ book.edition }}</td>
+<td>
+<a href="{% url 'lab10_part1_edit' book.id %}">Edit</a>
+<form method="post" action="{% url 'lab10_part1_delete' book.id %}" style="display:inline">
+{% csrf_token %}
+<button class="button delete" type="submit" onclick="return confirm('Delete this book?')">Delete</button>
+</form>
+</td>
+</tr>
+{% empty %}<tr><td colspan="6">No books found.</td></tr>{% endfor %}
+</table>
+<a href="{% url 'lab10_part2_list' %}">Go to Part 2</a>
+
+</body>
+</html>

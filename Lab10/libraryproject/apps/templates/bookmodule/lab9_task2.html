@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lab 9 - Task 2</title></head>
+<body>
+<h1>Publishers Total Book Stock</h1>
+<table border="1">
+<tr><th>Publisher</th><th>Total Stock</th></tr>
+{% for publisher in publishers %}
+<tr><td>{{ publisher.name }}</td><td>{{ publisher.total_stock|default:0 }}</td></tr>
+{% endfor %}
+</table>
+</body>
+</html>
