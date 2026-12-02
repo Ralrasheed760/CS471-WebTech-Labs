@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lab 9 - Task 4</title></head>
+<body>
+<h1>Book Price Statistics by Publisher</h1>
+<table border="1">
+<tr><th>Publisher</th><th>Average Price</th><th>Minimum Price</th><th>Maximum Price</th></tr>
+{% for publisher in publishers %}
+<tr><td>{{ publisher.name }}</td><td>{{ publisher.average_price|floatformat:2|default:"-" }}</td><td>{{ publisher.minimum_price|default:"-" }}</td><td>{{ publisher.maximum_price|default:"-" }}</td></tr>
+{% endfor %}
+</table>
+</body>
+</html>

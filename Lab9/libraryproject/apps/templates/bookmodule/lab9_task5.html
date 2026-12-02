@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lab 9 - Task 5</title></head>
+<body>
+<h1>Highly Rated Books by Publisher</h1>
+<p>Highly rated means rating greater than or equal to 4.</p>
+{% for publisher in publishers %}
+<h2>{{ publisher.name }} - {{ publisher.highly_rated_count }} books</h2>
+<table border="1">
+<tr><th>Book Name</th><th>Quantity</th><th>Rating</th></tr>
+{% for book in publisher.highly_rated_books %}
+<tr><td>{{ book.title }}</td><td>{{ book.quantity }}</td><td>{{ book.rating }}</td></tr>
+{% empty %}<tr><td colspan="3">No highly rated books.</td></tr>
+{% endfor %}
+</table>
+{% endfor %}
+</body>
+</html>
