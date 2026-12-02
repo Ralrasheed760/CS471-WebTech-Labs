@@ -1,0 +1,24 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='books.index'),
+    path('simple/query', views.simple_query, name='books.simple_query'),
+    path('complex/query', views.complex_query, name='books.complex_query'),
+    path('search', views.search_books, name='books.search'),
+    path('index2/<int:val1>/', views.index2, name='books.index2'),
+    path('list_books/', views.list_books, name='books.list_books'),
+    path('aboutus/', views.aboutus, name='books.aboutus'),
+    path('one_book/', views.one_book, name='books.one_book'),
+    path('html5/links', views.html5_links, name='books.html5_links'),
+    path('html5/text/formatting', views.html5_formatting, name='books.html5_formatting'),
+    path('html5/listing', views.html5_listing, name='books.html5_listing'),
+    path('html5/tables', views.html5_tables, name='books.html5_tables'),
+    path('<int:bookId>/', views.viewbook, name='books.view_one_book'),
+    path('lab8/task1', views.lab8_task1, name='lab8_task1'),
+    path('lab8/task2', views.lab8_task2, name='lab8_task2'),
+    path('lab8/task3', views.lab8_task3, name='lab8_task3'),
+    path('lab8/task4', views.lab8_task4, name='lab8_task4'),
+    path('lab8/task5', views.lab8_task5, name='lab8_task5'),
+    path('lab8/task7', views.lab8_task7, name='lab8_task7'),
+]

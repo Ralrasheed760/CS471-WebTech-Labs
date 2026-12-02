@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lab 8 Task 2</title></head>
+<body>
+<h1>Books with edition higher than 3 and title or author containing "qu"</h1>
+{% for book in books %}
+<p>{{ book.title }} | {{ book.author }} | {{ book.price }} | Edition {{ book.edition }}</p>
+{% empty %}<p>No books found.</p>{% endfor %}
+</body>
+</html>
